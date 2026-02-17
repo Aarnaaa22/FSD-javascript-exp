@@ -1,0 +1,328 @@
+/* ── Reset & Base ─────────────────────────────────────── */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', Arial, sans-serif;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+  padding: 40px 20px;
+}
+
+/* ── Main Container ───────────────────────────────────── */
+.wrapper {
+  max-width: 750px;
+  margin: 0 auto;
+}
+
+/* ── Header ───────────────────────────────────────────── */
+.header {
+  text-align: center;
+  margin-bottom: 30px;
+  color: white;
+}
+
+.header h1 {
+  font-size: 36px;
+  font-weight: 700;
+  margin-bottom: 6px;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.header p {
+  font-size: 15px;
+  opacity: 0.85;
+}
+
+/* ── Form Card ────────────────────────────────────────── */
+.form-box {
+  background: white;
+  border-radius: 16px;
+  padding: 30px;
+  margin-bottom: 24px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+}
+
+.form-box h2 {
+  font-size: 18px;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid #f0f0f0;
+}
+
+/* ── Form Layout (3 columns on wide screens) ──────────── */
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+/* Stack to 1 column on small screens */
+@media (max-width: 600px) {
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── Form Group ───────────────────────────────────────── */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #555;
+}
+
+.form-group input {
+  padding: 11px 14px;
+  font-size: 14px;
+  font-family: 'Poppins', Arial, sans-serif;
+  border: 2px solid #e8e8e8;
+  border-radius: 8px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  color: #333;
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.15);
+}
+
+/* ── Error Message ────────────────────────────────────── */
+.error {
+  color: #e53e3e;
+  font-size: 13px;
+  min-height: 20px;
+  margin-bottom: 8px;
+}
+
+/* ── Form Buttons ─────────────────────────────────────── */
+.form-buttons {
+  display: flex;
+  gap: 12px;
+}
+
+#submitBtn {
+  flex: 1;
+  padding: 12px;
+  font-size: 15px;
+  font-family: 'Poppins', Arial, sans-serif;
+  font-weight: 600;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.1s;
+}
+
+#submitBtn:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+#submitBtn:active {
+  transform: translateY(0);
+}
+
+.btn-cancel {
+  padding: 12px 20px;
+  font-size: 14px;
+  font-family: 'Poppins', Arial, sans-serif;
+  font-weight: 500;
+  background: #f5f5f5;
+  color: #888;
+  border: 2px solid #e8e8e8;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-cancel:hover {
+  background: #ebebeb;
+  color: #555;
+}
+
+/* ── Search Bar ───────────────────────────────────────── */
+.search-box {
+  position: relative;
+  margin-bottom: 20px;
+}
+
+.search-icon {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 16px;
+}
+
+.search-box input {
+  width: 100%;
+  padding: 14px 16px 14px 44px;
+  font-size: 14px;
+  font-family: 'Poppins', Arial, sans-serif;
+  border: none;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  color: #333;
+}
+
+.search-box input:focus {
+  outline: none;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.15), 0 0 0 3px rgba(255,255,255,0.4);
+}
+
+/* ── Contact List Header ──────────────────────────────── */
+.list-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.list-header h2 {
+  color: white;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.count-badge {
+  background: rgba(255,255,255,0.25);
+  color: white;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 20px;
+}
+
+/* ── No Contacts Message ──────────────────────────────── */
+.no-contacts {
+  text-align: center;
+  background: rgba(255,255,255,0.15);
+  color: rgba(255,255,255,0.8);
+  padding: 40px 20px;
+  border-radius: 12px;
+  font-size: 15px;
+}
+
+.no-contacts span {
+  display: block;
+  font-size: 40px;
+  margin-bottom: 12px;
+}
+
+/* ── Contact Card ─────────────────────────────────────── */
+.contact-card {
+  background: white;
+  border-radius: 12px;
+  padding: 18px 20px;
+  margin-bottom: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  cursor: grab;
+  transition: transform 0.2s, box-shadow 0.2s;
+  border-left: 5px solid #667eea;
+}
+
+.contact-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+
+/* Style when being dragged */
+.contact-card.dragging {
+  opacity: 0.5;
+  transform: scale(0.98);
+  border-left-color: #764ba2;
+}
+
+/* ── Avatar Circle ────────────────────────────────────── */
+.card-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.avatar {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+  font-size: 18px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* ── Contact Info Text ────────────────────────────────── */
+.contact-name {
+  font-size: 16px;
+  font-weight: 600;
+  color: #222;
+  margin-bottom: 4px;
+}
+
+.contact-detail {
+  font-size: 13px;
+  color: #888;
+  margin-bottom: 2px;
+}
+
+/* ── Card Action Buttons ──────────────────────────────── */
+.card-buttons {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.btn-edit {
+  padding: 8px 16px;
+  font-size: 13px;
+  font-family: 'Poppins', Arial, sans-serif;
+  font-weight: 500;
+  background: #ebf4ff;
+  color: #3182ce;
+  border: 1px solid #bee3f8;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-edit:hover {
+  background: #bee3f8;
+}
+
+.btn-delete {
+  padding: 8px 16px;
+  font-size: 13px;
+  font-family: 'Poppins', Arial, sans-serif;
+  font-weight: 500;
+  background: #fff5f5;
+  color: #e53e3e;
+  border: 1px solid #fed7d7;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-delete:hover {
+  background: #fed7d7;
+}

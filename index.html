@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact Manager</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="wrapper">
+
+    <!-- ── HEADER ─────────────────────────────────────── -->
+    <div class="header">
+      <h1>📋 Contact Manager</h1>
+      <p>Add, edit and manage your contacts easily</p>
+    </div>
+
+    <!-- ── FORM CARD ──────────────────────────────────── -->
+    <div class="form-box">
+      <h2 id="formTitle">Add New Contact</h2>
+
+      <!-- Hidden: stores index of contact being edited (-1 = new) -->
+      <input type="hidden" id="editIndex" value="-1" />
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="name">👤 Name</label>
+          <input type="text" id="name" placeholder="Enter full name" />
+        </div>
+
+        <div class="form-group">
+          <label for="email">✉️ Email</label>
+          <input type="email" id="email" placeholder="Enter email address" />
+        </div>
+
+        <div class="form-group">
+          <label for="phone">📞 Phone Number</label>
+          <input type="number" id="phone" placeholder="Enter phone number" />
+        </div>
+      </div>
+
+      <!-- Error message -->
+      <p id="errorMsg" class="error"></p>
+
+      <div class="form-buttons">
+        <button id="submitBtn" onclick="addOrUpdateContact()">➕ Add Contact</button>
+        <button id="cancelBtn" onclick="clearForm()" class="btn-cancel">✖ Cancel</button>
+      </div>
+    </div>
+
+    <!-- ── SEARCH BAR ─────────────────────────────────── -->
+    <div class="search-box">
+      <span class="search-icon">🔍</span>
+      <input
+        type="text"
+        id="searchInput"
+        placeholder="Search by name or email..."
+        oninput="renderContacts()"
+      />
+    </div>
+
+    <!-- ── CONTACT LIST ───────────────────────────────── -->
+    <div id="contactList"></div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
